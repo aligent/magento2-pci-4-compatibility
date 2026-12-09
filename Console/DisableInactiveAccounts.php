@@ -42,12 +42,12 @@ class DisableInactiveAccounts extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         try {
-            $output->writeln(__("Disabling any admin accounts with 90 days of inactivity"));
+            $output->writeln((string)__('Disabling any admin accounts with 90 days of inactivity'));
             $this->disableInactiveAdminAccounts->execute();
-            $output->writeln(__("Disabling of accounts complete"));
+            $output->writeln((string)__('Disabling of accounts complete'));
             return Cli::RETURN_SUCCESS;
         } catch (\Throwable $t) {
-            $output->writeln(__("<error>Error: {$t->getMessage()}</error>"));
+            $output->writeln('<error>' . __('Error: %1', $t->getMessage()) . '</error>');
             return Cli::RETURN_FAILURE;
         }
     }
