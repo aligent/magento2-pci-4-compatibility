@@ -23,6 +23,9 @@ class DisableInactiveAccounts extends Command
         parent::__construct($name);
     }
 
+    /**
+     * @inheritDoc
+     */
     protected function configure(): void
     {
         $this->setName('aligent:pci4:disable-inactive-accounts');
